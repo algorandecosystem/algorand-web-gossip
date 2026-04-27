@@ -1,0 +1,15 @@
+# Web SPA only. The relay gateway lives in ./gateway with its own compose
+# (it has separate concerns: public DNS, ports 80/443, ACME state).
+# Browser connects directly to wss://mainnet-gw.4160.nodely.dev/...
+
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_RELAY_WS: ${NEXT_PUBLIC_RELAY_WS:-wss://mainnet-gw.4160.nodely.dev/v1/mainnet-v1.0/gossip}
+    image: algo-web-gossip/web:latest
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    restart: unless-stopped
