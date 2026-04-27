@@ -6,6 +6,8 @@ secure WebSocket to a public Algorand relay, speaks the relay's native wire
 protocol, and renders unconfirmed transactions as they propagate across the
 network.
 
+**Live demo:** https://algorand-web-gossip.vercel.app/
+
 ## What this demonstrates
 
 - **Browser ↔ relay, end to end.** A static Next.js SPA opens a `wss://`
